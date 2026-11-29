@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builders | Watch it get built, request a site visit</title>
+<meta name="description" content="Construction company website. Scroll to play a real construction time-lapse, then request a quote on WhatsApp.">
+<style>
+:root{--bg:#0f0d0a;--ink:#f1ebe0;--mute:#b8ad9a;--acc:#f2b300;--line:rgba(241,235,224,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--bg)}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(15,13,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+header .logo{font-family:Georgia,serif;font-size:18px;letter-spacing:.04em;text-transform:none}
+.cta{border:1px solid var(--ink);padding:10px 16px;text-decoration:none;color:var(--ink);transition:.2s}.cta:hover{background:var(--ink);color:var(--bg)}
+#stage{position:fixed;inset:0;z-index:0;background:#0a0907}
+#cv{display:block;width:100%;height:100%}
+#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,9,7,.9) 0%,rgba(10,9,7,.68) 26%,rgba(10,9,7,.2) 50%,rgba(10,9,7,0) 100%)}
+#scroll{position:relative;height:650vh;z-index:1}
+.caption{position:fixed;left:5vw;bottom:11vh;max-width:min(640px,88vw);z-index:10;pointer-events:none;opacity:0;transform:translateY(24px)}
+.caption .k{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.caption h2{font-weight:400;font-size:clamp(34px,6vw,76px);line-height:1.02;text-shadow:0 2px 24px rgba(0,0,0,.9)}
+.caption p{margin-top:16px;font-family:system-ui,sans-serif;font-size:clamp(15px,1.5vw,18px);line-height:1.55;color:#e6dfd1;max-width:46ch;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:30;width:0}
+.hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:12;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+#load{position:fixed;inset:0;z-index:40;background:#0a0907;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);transition:opacity .6s}
+#shop{position:relative;z-index:2;background:var(--bg);padding:14vh 5vw 8vh}
+#shop .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:28px}
+#shop h2{font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.05}
+#shop .top p{font-family:system-ui,sans-serif;color:var(--mute);max-width:40ch;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:44px;font-family:system-ui,sans-serif}
+.card{border:1px solid var(--line);padding:26px;display:flex;flex-direction:column}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin-bottom:10px}.card p{color:var(--mute);line-height:1.55;font-size:15px;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:13px;color:var(--mute)}
+.btn{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--acc);color:#1a1205;padding:13px 20px;font-weight:600}.btn:hover{background:var(--ink)}
+footer{position:relative;z-index:2;background:#0a0907;padding:34px 5vw 50px;font-family:system-ui,sans-serif;font-size:12.5px;line-height:1.7;color:var(--mute)}footer a{color:var(--ink)}footer .demo{margin-top:14px;color:#8d8372}
+</style></head><body>
+<div id="load">Loading footage</div>
+<div class="bar" id="bar"></div>
+<header><div class="logo">Sample Builders</div><a class="cta" href="#" data-wa="Hi, I want a site visit and quote for my construction project.">Get a quote</a></header>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="scroll"></div><div class="hint" id="hint">Scroll to play</div>
+<section class="caption"><div class="k">Real site footage</div><h2>Watch a building<br>get built.</h2><p>Scroll to play the footage. Stop anywhere, go back, go forward.</p></section>
+<section class="caption"><div class="k">Step 1</div><h2>Foundation.</h2><p>Soil is cleared and levelled. Footings and the base slab go in first.</p></section>
+<section class="caption"><div class="k">Step 2</div><h2>Concrete bowl.</h2><p>Concrete levels rise in planned pours, one on top of the other.</p></section>
+<section class="caption"><div class="k">Step 3</div><h2>Steel and cranes.</h2><p>Cranes lift the steel frame piece by piece, floor by floor.</p></section>
+<section class="caption"><div class="k">Step 4</div><h2>Roof and facade.</h2><p>Panels and glass close the structure. Services follow inside.</p></section>
+<section class="caption"><div class="k">Handover</div><h2>Ready to use.</h2><p>Planning to build? Tell us about your site below.</p></section>
+<main id="shop"><div class="top"><h2>What we build.</h2><p>Tap a service. WhatsApp opens with your request ready. We reply with a site visit time.</p></div>
+<div class="grid">
+<article class="card"><h3>Apartments and towers</h3><p>Residential blocks and high-rises, from design to handover.</p><div class="row"><span>Free site visit</span><a class="btn" href="#" data-wa="Hi, I want a quote for an apartment or tower project.">Request</a></div></article>
+<article class="card"><h3>Steel and slab frames</h3><p>Fast frames for offices, warehouses and factories.</p><div class="row"><span>Free site visit</span><a class="btn" href="#" data-wa="Hi, I want a quote for a steel frame project.">Request</a></div></article>
+<article class="card"><h3>Foundations and concrete</h3><p>Footings, raft slabs and columns, poured and cured to plan.</p><div class="row"><span>Free site visit</span><a class="btn" href="#" data-wa="Hi, I want a quote for foundation and concrete work.">Request</a></div></article>
+</div></main>
+<footer><div>Footage: "Mercedes-Benz Stadium Construction Time-Lapse, August 2017", Atlanta Falcons, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium_Construction_Time-Lapse_-_August_2017.webm">Wikimedia Commons</a>. Trimmed and converted to frames.</div><div class="demo">Demo website design by ITPrior Innovations. Company name and contact are sample content. The footage shows a different company's project.</div></footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+const WA='918341736740',N=152;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const imgs=new Array(N);let loaded=0;
+function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;draw(cur,true)}
+function draw(p,force){const i=Math.max(0,Math.min(N-1,Math.round(p*(N-1))));let im=imgs[i];if(!im||!im.complete){for(let k=i;k>=0;k--){if(imgs[k]&&imgs[k].complete){im=imgs[k];break}}}if(!im)return;
+ const cw=cv.width,ch=cv.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;ctx.drawImage(im,(cw-w)*0.55,(ch-h)*0.5,w,h)}
+let cur=0,target=0;
+function pad(n){return String(n).padStart(3,'0')}
+for(let i=0;i<N;i++){const im=new Image();im.onload=()=>{loaded++;if(loaded===N||loaded===40){ if(loaded===N)done()} };im.src='frames/f'+pad(i+1)+'.jpg';imgs[i]=im}
+const load=document.getElementById('load');let started=false;
+function done(){if(started)return;started=true;load.style.opacity=0;setTimeout(()=>load.remove(),700)}
+setTimeout(()=>{if(loaded>=40)done()},6000);
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',onUpdate:s=>{target=s.progress}});
+gsap.to('#hint',{opacity:0,scrollTrigger:{trigger:'#scroll',start:'top top',end:'+=300',scrub:true}});
+const caps=[...document.querySelectorAll('.caption')],bar=document.getElementById('bar'),shop=document.getElementById('shop'),stage=document.getElementById('stage');
+function loop(){cur+=(target-cur)*0.12;if(Math.abs(target-cur)<0.0004)cur=target;draw(cur);
+ const top=shop.getBoundingClientRect().top;const fo=Math.max(0,Math.min(1,(top-innerHeight*.6)/(innerHeight*.3)));
+ stage.style.opacity=Math.max(0,Math.min(1,top/innerHeight*1.4));
+ const seg=cur*(caps.length-1);
+ caps.forEach((c,i)=>{const v=Math.max(0,1-Math.abs(seg-i)*2.4)*fo;c.style.opacity=v;c.style.transform='translateY('+((1-v)*24)+'px)'});
+ bar.style.width=(cur*100)+'%';requestAnimationFrame(loop)}
+addEventListener('resize',size);size();loop();
+</script></body></html>
