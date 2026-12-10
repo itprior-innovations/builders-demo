@@ -43,6 +43,7 @@
   var STRIDE = WEAK ? 4 : net.effectiveType === '3g' ? 3 : 2;
 
   function pad3(n) { return ('00' + n).slice(-3); }
+  function padN(n, d) { var s = String(n); while (s.length < d) s = '0' + s; return s; }
 
   var ALL = [];
 
@@ -55,6 +56,7 @@
     this.base = manifestUrl.replace(/[^/]*$/, '');
     this.focal = (opts.focal || '50,50').split(',').map(Number);
     this.zoom = opts.zoom || 1.04;
+    this.fitMode = opts.fit || null;
     this.manifest = null;
     this.count = 0;
     this.imgs = [];
@@ -79,7 +81,7 @@
   Seq.prototype.url = function (i) {
     var d = this.set();
     var sub = d.dir && d.dir !== '.' ? d.dir + '/' : '';
-    return this.base + sub + (d.prefix || 'f') + pad3(i + 1) + '.' + (d.ext || 'webp');
+    return this.base + sub + (d.prefix || 'f') + padN(i + 1, d.pad || 3) + '.' + (d.ext || 'webp');
   };
 
   Seq.prototype.fit = function () {
@@ -170,6 +172,24 @@
     var cw = this.canvas.width, ch = this.canvas.height;
     if (!cw || !ch) return;
     var iw = im.naturalWidth, ih = im.naturalHeight;
+    var m = this.manifest || {};
+    /* On a portrait viewport with no portrait frame set, cover-cropping a landscape frame
+       magnifies it several times and the film reads as soft. Fit the whole frame instead. */
+    var contain = this.fitMode === 'contain' || (this.fitMode !== 'cover' && portraitMQ.matches && !(m.portrait && m.portrait.count));
+    if (contain) {
+      /* Full-bleed look without the crop: a blurred, darkened copy of the same frame fills
+         the canvas, the whole sharp frame sits on top at its own aspect. */
+      var bs = Math.max(cw / iw, ch / ih) * 1.2;
+      var bw = iw * bs, bh = ih * bs;
+      try { this.ctx.filter = 'blur(26px) brightness(0.55) saturate(0.9)'; } catch (e) {}
+      this.ctx.drawImage(im, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
+      try { this.ctx.filter = 'none'; } catch (e) {}
+      var cs = Math.min(cw / iw, ch / ih);
+      var cwid = iw * cs, chei = ih * cs;
+      this.ctx.drawImage(im, (cw - cwid) / 2, (ch - chei) / 2, cwid, chei);
+      this.drew = true;
+      return;
+    }
     var s = Math.max(cw / iw, ch / ih) * this.zoom;
     var w = iw * s, h = ih * s;
     var fx = this.focal[0] / 100, fy = this.focal[1] / 100;
