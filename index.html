@@ -49,21 +49,17 @@ footer{position:relative;z-index:2;background:#0a0907;padding:34px 5vw 50px;font
 <article class="card"><h3>Foundations and concrete</h3><p>Footings, raft slabs and columns, poured and cured to plan.</p><div class="row"><span>Free site visit</span><a class="btn" href="#" data-wa="Hi, I want a quote for foundation and concrete work.">Request</a></div></article>
 </div></main>
 <footer><div>Footage: "Mercedes-Benz Stadium Construction Time-Lapse, August 2017", Atlanta Falcons, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium_Construction_Time-Lapse_-_August_2017.webm">Wikimedia Commons</a>. Trimmed and converted to frames.</div><div class="demo">Demo website design by ITPrior Innovations. Company name and contact are sample content. The footage shows a different company's project.</div></footer>
-<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+<script src="scrollcam.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
 <script>
 const WA='918341736740',N=152;
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const imgs=new Array(N);let loaded=0;
-function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;draw(cur,true)}
-function draw(p,force){const i=Math.max(0,Math.min(N-1,Math.round(p*(N-1))));let im=imgs[i];if(!im||!im.complete){for(let k=i;k>=0;k--){if(imgs[k]&&imgs[k].complete){im=imgs[k];break}}}if(!im)return;
- const cw=cv.width,ch=cv.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;ctx.drawImage(im,(cw-w)*0.55,(ch-h)*0.5,w,h)}
+const cv=document.getElementById('cv');
+const seq=ScrollCam.seq(cv,'frames/manifest.json',{focal:'55,50',zoom:1.02});
+function draw(p){seq.setProgress(p)}
 let cur=0,target=0;
-function pad(n){return String(n).padStart(3,'0')}
-for(let i=0;i<N;i++){const im=new Image();im.onload=()=>{loaded++;if(loaded===N||loaded===40){ if(loaded===N)done()} };im.src='frames/f'+pad(i+1)+'.jpg';imgs[i]=im}
 const load=document.getElementById('load');let started=false;
 function done(){if(started)return;started=true;load.style.opacity=0;setTimeout(()=>load.remove(),700)}
-setTimeout(()=>{if(loaded>=40)done()},6000);
+setTimeout(done,4000);
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',onUpdate:s=>{target=s.progress}});
 gsap.to('#hint',{opacity:0,scrollTrigger:{trigger:'#scroll',start:'top top',end:'+=300',scrub:true}});
@@ -74,5 +70,5 @@ function loop(){cur+=(target-cur)*0.12;if(Math.abs(target-cur)<0.0004)cur=target
  const seg=cur*(caps.length-1);
  caps.forEach((c,i)=>{const v=Math.max(0,1-Math.abs(seg-i)*2.4)*fo;c.style.opacity=v;c.style.transform='translateY('+((1-v)*24)+'px)'});
  bar.style.width=(cur*100)+'%';requestAnimationFrame(loop)}
-addEventListener('resize',size);size();loop();
+loop();
 </script></body></html>
